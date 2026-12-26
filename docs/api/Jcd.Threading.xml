@@ -732,6 +732,10 @@
             <summary>
             Provides a generic mechanism for setting, getting, acting on, and altering values
             shared among tasks and threads, utilizing a <see cref="T:System.Threading.ReaderWriterLock"/> for synchronization.
+            Since <see cref="T:System.Threading.ReaderWriterLock"/> is thread-affine you must abide by all the usual
+            behaviors of using that class. (don't dispose of it in a different thread if
+            a lock is currently held)
+             
             </summary>
             <param name="val">The value to initialize this to</param>
             <typeparam name="T">The data type to synchronize access to.</typeparam>
@@ -751,8 +755,8 @@
             <para>
             As well this implementation uses <see cref="T:System.Threading.ReaderWriterLockSlim"/> and requires `Dispose` to be
             called. Either implement <see cref="T:System.IDisposable"/> or call it directly at the appropriate
-            time. See the documentation for <see cref="M:Jcd.Threading.SynchronizedValues.ReaderWriterLockSlimValue`1.ChangeValue(System.Func{`0,`0})"/>, <see cref="M:Jcd.Threading.SynchronizedValues.ReaderWriterLockSlimValue`1.ChangeValueAsync(System.Func{`0,System.Threading.Tasks.Task{`0}})"/>,
-            for recursive reentrancy considerations. <i>(i.e. don't try it!)</i>
+            time. See the documentation for <see cref="M:Jcd.Threading.SynchronizedValues.ReaderWriterLockSlimValue`1.ChangeValue(System.Func{`0,`0})"/>, for recursive reentrancy
+            considerations. <i>(i.e. don't try it!)</i>
             </para>
             <para>
             NB: If using a reference type for the underlying value, ensure your reference
@@ -766,6 +770,10 @@
             <summary>
             Provides a generic mechanism for setting, getting, acting on, and altering values
             shared among tasks and threads, utilizing a <see cref="T:System.Threading.ReaderWriterLock"/> for synchronization.
+            Since <see cref="T:System.Threading.ReaderWriterLock"/> is thread-affine you must abide by all the usual
+            behaviors of using that class. (don't dispose of it in a different thread if
+            a lock is currently held)
+             
             </summary>
             <param name="val">The value to initialize this to</param>
             <typeparam name="T">The data type to synchronize access to.</typeparam>
@@ -785,8 +793,8 @@
             <para>
             As well this implementation uses <see cref="T:System.Threading.ReaderWriterLockSlim"/> and requires `Dispose` to be
             called. Either implement <see cref="T:System.IDisposable"/> or call it directly at the appropriate
-            time. See the documentation for <see cref="M:Jcd.Threading.SynchronizedValues.ReaderWriterLockSlimValue`1.ChangeValue(System.Func{`0,`0})"/>, <see cref="M:Jcd.Threading.SynchronizedValues.ReaderWriterLockSlimValue`1.ChangeValueAsync(System.Func{`0,System.Threading.Tasks.Task{`0}})"/>,
-            for recursive reentrancy considerations. <i>(i.e. don't try it!)</i>
+            time. See the documentation for <see cref="M:Jcd.Threading.SynchronizedValues.ReaderWriterLockSlimValue`1.ChangeValue(System.Func{`0,`0})"/>, for recursive reentrancy
+            considerations. <i>(i.e. don't try it!)</i>
             </para>
             <para>
             NB: If using a reference type for the underlying value, ensure your reference
@@ -866,25 +874,6 @@
             </code>
             </example>
         </member>
-        <member name="M:Jcd.Threading.SynchronizedValues.ReaderWriterLockSlimValue`1.SetValueAsync(`0)">
-            <summary>
-            Sets the current value to the provided value.
-            </summary>
-            <param name="value">The provided value.</param>
-            <returns>A <see cref="T:System.Threading.Tasks.Task`1"/> containing the provided value.</returns>
-            <example>
-            <code>
-            var sv = new ReaderWriterLockSlimValue&lt;int&gt;();
-            
-            // set the value to 10.
-            var result = await sv.SetValueAsync(10);
-            
-            // set the value to 20.
-            result = await sv.SetValueAsync(20);
-            
-            </code>
-            </example>
-        </member>
         <member name="M:Jcd.Threading.SynchronizedValues.ReaderWriterLockSlimValue`1.ChangeValue(System.Func{`0,`0})">
              <summary>
              Calls the provided function, passing in the current value, and assigns the result
@@ -922,42 +911,6 @@
              </code>
              </remarks>
         </member>
-        <member name="M:Jcd.Threading.SynchronizedValues.ReaderWriterLockSlimValue`1.ChangeValueAsync(System.Func{`0,System.Threading.Tasks.Task{`0}})">
-             <summary>
-             Calls the provided function, passing in the current value, and assigns the result
-             of the function call, to the current value. <b>This is not recursively reentrant.
-             see remarks for details.</b>
-             </summary>
-             <param name="func">The function to call.</param>
-             <returns>A <see cref="T:System.Threading.Tasks.Task`1"/> containing the modified value.</returns>
-             <example>
-             Standard usage: pass in a function to manipulate the current value.
-             <code>
-             var sv = new ReaderWriterLockSlimValue&lt;int&gt;();
-             
-             // increment the value by one.
-             var changedValue = await sv.ChangeValueAsync(x => x + 1);
-             
-             // increment the value by two.
-             changedValue = await sv.ChangeValueAsync(x => x + 2);
-             
-             // Perform some operation that requires the value to remain unchanged during the operation.
-             var sameValue = await sv.ChangeValueAsync(x => { DoSomething(x); return x;});
-             </code>
-             </example>
-             <remarks>
-             <para>
-             <b>WARNING:</b>This is <b>not</b> a recursively reentrant method. Never write code like
-             the following.
-             </para>
-             <code>
-             var sv=new ReaderWriterLockSlimValue&lt;int&gt;(10);
-            
-             // deadlock yourself in a single line of code!
-             var changedValue = await sv.ChangeValueAsync(x=>sv.Value+10);
-             </code>
-             </remarks>
-        </member>
         <member name="T:Jcd.Threading.SynchronizedValues.SemaphoreSlimValue`1">
             <summary>
             Provides a generic mechanism for setting, getting, acting on, and altering values
@@ -971,6 +924,24 @@
             use case. For example, having two <see cref="T:Jcd.Threading.SynchronizedValues.SemaphoreSlimValue`1"/> instances accessed
             by two different threads, in rapid succession, in different orders can cause
             potentially unexpected results.
+            </para>
+            <para>
+            While care has been taken to ensure that synchronous and asynchronous
+            operations coordinate through the same <see cref="T:System.Threading.SemaphoreSlim"/> instance, you should
+            avoid mixing synchronous and asynchronous access.
+            </para>
+            <para>
+            Synchronous operations block the calling thread while waiting for the
+            semaphore. When an asynchronous operation is holding the semaphore, this
+            can cause deadlocks (particularly with synchronization-context-dependent
+            continuations) or thread-pool starvation under contention.
+            </para>
+            <para>
+            When possible, prefer using either synchronous or asynchronous access
+            consistently. And as always, do not hold the lock longer than needed.
+            For example, avoid long-running operations in ChangeValue/ChangeValueAsync.
+            ChangeValueAsync holds the lock across awaits. And always avoid unnecessary
+            high-frequency updates (e.g. altering the value in a tight loop on every iteration).
             </para>
             <para>
             In cases where the pair/tuple must be consistent at all times across all accesses,

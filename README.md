@@ -9,7 +9,7 @@ Read the [API documentation](https://github.com/jason-c-daniels/Jcd.Threading/tr
 
 - [`TaskScheduler`](https://github.com/jason-c-daniels/Jcd.Threading/tree/main/docs/api/TaskSchedulerExtensions.md) extension `Run` to mimic the `Task.Run` API, ensuring tasks
   are run with the desired scheduler.
-- [`IdleTaskScheduler`](https://github.com/jason-c-daniels/Jcd.Threading/tree/main/docs/api/IdleTaskScheduler.md), a custom task scheduler that schedules tasks in a round robin
+- [`IdleTaskScheduler`](https://github.com/jason-c-daniels/Jcd.Threading/tree/main/docs/api/IdleTaskScheduler.md), a custom task scheduler that schedules tasks in a round-robin
   manner with idle threads.
 - [`ThreadWrapper`](https://github.com/jason-c-daniels/Jcd.Threading/tree/main/docs/api/ThreadWrapper.md) class to simplify the process of making a pauseable thread.
 - [`ItemProcessor<TItem>`](https://github.com/jason-c-daniels/Jcd.Threading/tree/main/docs/api/ItemProcessor_TItem_.md) class encapsulating a queue+worker thread.

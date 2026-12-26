@@ -27,12 +27,16 @@
    </ItemGroup>
 
    <PropertyGroup Label="Assembly Name, TargetFrameworks, Language Settings">
-      <TargetFrameworks>netstandard2.0;net7.0</TargetFrameworks>
+      <TargetFrameworks>net10.0;net8.0;netstandard2.0</TargetFrameworks>
       <LangVersion>latest</LangVersion>
       <Nullable>enable</Nullable>
       <AssemblyName>Jcd.Threading</AssemblyName>
       <RootNamespace>Jcd.Threading</RootNamespace>
+      <DefineConstants Condition="'$(TargetFramework)' == 'net6.0'">$(DefineConstants);REF_STRUCT_SUPPORT</DefineConstants>
       <DefineConstants Condition="'$(TargetFramework)' == 'net7.0'">$(DefineConstants);REF_STRUCT_SUPPORT</DefineConstants>
+      <DefineConstants Condition="'$(TargetFramework)' == 'net8.0'">$(DefineConstants);REF_STRUCT_SUPPORT</DefineConstants>
+      <DefineConstants Condition="'$(TargetFramework)' == 'net9.0'">$(DefineConstants);REF_STRUCT_SUPPORT</DefineConstants>
+      <DefineConstants Condition="'$(TargetFramework)' == 'net10.0'">$(DefineConstants);REF_STRUCT_SUPPORT</DefineConstants>
    </PropertyGroup>
 
    <PropertyGroup Label="Debug Build Configuration" Condition=" '$(Configuration)' == 'Debug' ">
@@ -40,7 +44,7 @@
    </PropertyGroup>
 
    <PropertyGroup Label="Release Build Configuration" Condition=" '$(Configuration)' == 'Release' ">
-      <DocumentationFile Condition="'$(TargetFramework)' == 'net7.0'">..\docs\api\Jcd.Threading.xml</DocumentationFile>
+      <DocumentationFile Condition="'$(TargetFramework)' == 'net10.0'">..\docs\api\Jcd.Threading.xml</DocumentationFile>
       <PlatformTarget>AnyCPU</PlatformTarget>
    </PropertyGroup>
 
