@@ -10,8 +10,9 @@ BenchmarkDotNet v0.13.12, Windows 11 (10.0.22631.3155/23H2/2023Update/SunValley3
 MaxIterationCount=11  MinIterationCount=9  WarmupCount=1  
 
 ```
-| Method                                           | Runtime              | Mean      | Error     | StdDev    | Ratio | RatioSD |
-|------------------------------------------------- |--------------------- |----------:|----------:|----------:|------:|--------:|
+
+| Method                                           | Runtime              |      Mean |     Error |    StdDev | Ratio | RatioSD |
+|--------------------------------------------------|----------------------|----------:|----------:|----------:|------:|--------:|
 | DirectSpinLockCalls_ReadValue_NoMemoryBarrier    | .NET 8.0             |  9.539 ns | 0.8073 ns | 0.5339 ns |  1.00 |    0.00 |
 | DirectSpinLockCalls_ReadValue_NoMemoryBarrier    | .NET Framework 4.6.2 |  9.874 ns | 0.2133 ns | 0.1543 ns |  1.04 |    0.06 |
 |                                                  |                      |           |           |           |       |         |
