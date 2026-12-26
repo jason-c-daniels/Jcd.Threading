@@ -82,7 +82,7 @@ public static class SynchronizedValueExample
                                        while (!cts.IsCancellationRequested)
                                        {
                                           await Task.Delay(5000, cts.Token);
-                                          await counter.SetValueAsync(10);
+                                          counter.SetValue(10);
                                           Console.WriteLine($"{DateTime.Now:O} : Reset to 10!");
                                           await Console.Out.FlushAsync();
                                        }
@@ -107,7 +107,7 @@ public static class SynchronizedValueExample
                                       while (!cts.IsCancellationRequested)
                                       {
                                          await Task.Delay(420, cts.Token);
-                                         await counter.ChangeValueAsync(x => Task.FromResult(x - 3));
+                                         counter.ChangeValue(x => x - 3);
                                       }
                                    }
                                    catch (TaskCanceledException)
@@ -130,7 +130,7 @@ public static class SynchronizedValueExample
                                          while (!cts.IsCancellationRequested)
                                          {
                                             await Task.Delay(100, cts.Token);
-                                            await counter.ChangeValueAsync(x => Task.FromResult(x + 1));
+                                            counter.ChangeValue(x => x + 1);
                                          }
                                       }
                                       catch (TaskCanceledException)

@@ -21,6 +21,24 @@ namespace Jcd.Threading.SynchronizedValues;
 /// potentially unexpected results.
 /// </para>
 /// <para>
+/// While care has been taken to ensure that synchronous and asynchronous
+/// operations coordinate through the same <see cref="SemaphoreSlim"/> instance, you should
+/// avoid mixing synchronous and asynchronous access.
+/// </para>
+/// <para>
+/// Synchronous operations block the calling thread while waiting for the
+/// semaphore. When an asynchronous operation is holding the semaphore, this
+/// can cause deadlocks (particularly with synchronization-context-dependent
+/// continuations) or thread-pool starvation under contention.
+/// </para>
+/// <para>
+/// When possible, prefer using either synchronous or asynchronous access
+/// consistently. And as always, do not hold the lock longer than needed.
+/// For example, avoid long-running operations in ChangeValue/ChangeValueAsync.
+/// ChangeValueAsync holds the lock across awaits. And always avoid unnecessary
+/// high-frequency updates (e.g. altering the value in a tight loop on every iteration).
+/// </para>
+/// <para>
 /// In cases where the pair/tuple must be consistent at all times across all accesses,
 /// consider creating a struct containing the necessary fields/properties and wrapping
 /// that in a <see cref="SemaphoreSlimValue{T}"/> instead of each individual field/property.
