@@ -27,7 +27,7 @@
    </ItemGroup>
 
    <PropertyGroup Label="Assembly Name, TargetFrameworks, Language Settings">
-      <TargetFrameworks>net10.0;net8.0;netstandard2.1</TargetFrameworks>
+      <TargetFrameworks>net10.0;net8.0;netstandard2.0</TargetFrameworks>
       <LangVersion>latest</LangVersion>
       <Nullable>enable</Nullable>
       <AssemblyName>Jcd.Threading</AssemblyName>
