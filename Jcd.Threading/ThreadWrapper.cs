@@ -23,8 +23,8 @@ namespace Jcd.Threading;
 /// entering and exiting the idle state. 
 /// </summary>
 /// <remarks>
-/// `Stop` will shutdown the underlying thread completely, and a subsequent call to Start will
-/// create a brand new thread (with associated cancellation token), while Pause and
+/// `Stop` will shut down the underlying thread completely, and a subsequent call to Start will
+/// create a brand-new thread (with associated cancellation token), while Pause and
 /// Resume will suspend the thread operations at the appropriate time in the main loop.
 /// </remarks>
 public abstract class ThreadWrapper : IDisposable

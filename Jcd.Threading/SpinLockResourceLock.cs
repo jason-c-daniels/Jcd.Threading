@@ -13,7 +13,6 @@ namespace Jcd.Threading;
 /// <summary>
 /// Provides a single-use mechanism for establishing and releasing locks on a <see cref="SpinLock"/>.
 /// </summary>
-/// <param name="internalLock">The <see cref="SpinLock"/> to lock and release. </param>
 /// <remarks>
 /// <para>
 /// This struct exists to be used in conjunction with the .Lock extension method for

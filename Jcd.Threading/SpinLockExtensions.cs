@@ -16,8 +16,8 @@ namespace Jcd.Threading;
 /// These methods are intended to be used with a using block as illustrated below. 
 /// This will ensure the lock is held for no more time than necessary.
 /// 
-/// Contrast this with a using declaration where an method may grow in length over time,
-/// and and execution time. Usually most of the lines in those methods shouldn't hold
+/// Contrast this with a using declaration where a method may grow in length over time,
+/// and execution time. Usually most of the lines in those methods shouldn't hold
 /// the lock. The reason is the longer a lock is held, the more contention there will be.
 /// And large scale contention for resources adversely impacts performance application
 /// performance.
@@ -123,21 +123,21 @@ internal static class SpinLockExtensions
    /// <summary>
    /// Waits on the semaphore, and returns an <see cref="SpinLockResourceLock"/> that calls Release.
    /// </summary>
-   /// <param name="sem">the semaphore to use.</param>
+   /// <param name="spinLock">the <see cref="SpinLock"/> to use.</param>
    /// <returns>an <see cref="SpinLockResourceLock"/> that calls Release in its Dispose method.</returns>
    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-   public static SpinLockResourceLock Lock(this ref SpinLock sem) { return sem.Lock(CancellationToken.None); }
+   public static SpinLockResourceLock Lock(this ref SpinLock spinLock) { return spinLock.Lock(CancellationToken.None); }
 
    /// <summary>
    /// Waits on the semaphore, and returns an <see cref="SpinLockResourceLock"/> that calls Release.
    /// </summary>
-   /// <param name="sem">the semaphore to use.</param>
+   /// <param name="spinLock">the semaphore to use.</param>
    /// <param name="token">A cancellation token to use during the wait.</param>
    /// <returns>an <see cref="SpinLockResourceLock"/> that calls Release in its Dispose method.</returns>
    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-   public static SpinLockResourceLock Lock(this ref SpinLock sem, CancellationToken token)
+   public static SpinLockResourceLock Lock(this ref SpinLock spinLock, CancellationToken token)
    {
-      var rl = GetResourceLock(ref sem);
+      var rl = GetResourceLock(ref spinLock);
       rl.Wait(token);
 
       return rl;
@@ -146,12 +146,12 @@ internal static class SpinLockExtensions
    /// <summary>
    /// Gets a resource lock bound to the instance of a <see cref="SpinLock"/>
    /// </summary>
-   /// <param name="sem">The <see cref="SpinLock"/> to create the resource lock for.</param>
+   /// <param name="spinLock">The <see cref="SpinLock"/> to create the resource lock for.</param>
    /// <returns>A resource lock bound to the instance of a <see cref="SpinLock"/></returns>
    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-   public static SpinLockResourceLock GetResourceLock(this ref SpinLock sem)
+   public static SpinLockResourceLock GetResourceLock(this ref SpinLock spinLock)
    {
-      return new SpinLockResourceLock(ref sem);
+      return new SpinLockResourceLock(ref spinLock);
    }
 
    #endif

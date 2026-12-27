@@ -155,7 +155,7 @@
             These methods are intended to be used with a using block as illustrated below. 
             This will ensure the lock is held for no more time than necessary.
             
-            Contrast this with a using declaration where an method may grow in length over time,
+            Contrast this with a using declaration where a method may grow in length over time,
             and and execution time. Usually most of the lines in those methods shouldn't hold
             the lock. The reason is the longer a lock is held, the more contention there will be.
             And large scale contention for resources adversely impacts performance application
@@ -390,7 +390,7 @@
             These methods are intended to be used with a using block as illustrated below. 
             This will ensure the lock is held for no more time than necessary.
             
-            Contrast this with a using declaration where an method may grow in length over time,
+            Contrast this with a using declaration where a method may grow in length over time,
             and and execution time. Usually most of the lines in those methods shouldn't hold
             the lock. The reason is the longer a lock is held, the more contention there will be.
             And large scale contention for resources adversely impacts performance application
@@ -532,8 +532,8 @@
             These methods are intended to be used with a using block as illustrated below. 
             This will ensure the lock is held for no more time than necessary.
             
-            Contrast this with a using declaration where an method may grow in length over time,
-            and and execution time. Usually most of the lines in those methods shouldn't hold
+            Contrast this with a using declaration where a method may grow in length over time,
+            and execution time. Usually most of the lines in those methods shouldn't hold
             the lock. The reason is the longer a lock is held, the more contention there will be.
             And large scale contention for resources adversely impacts performance application
             performance.
@@ -604,14 +604,14 @@
             <summary>
             Waits on the semaphore, and returns an <see cref="T:Jcd.Threading.SpinLockResourceLock"/> that calls Release.
             </summary>
-            <param name="sem">the semaphore to use.</param>
+            <param name="spinLock">the <see cref="T:System.Threading.SpinLock"/> to use.</param>
             <returns>an <see cref="T:Jcd.Threading.SpinLockResourceLock"/> that calls Release in its Dispose method.</returns>
         </member>
         <member name="M:Jcd.Threading.SpinLockExtensions.Lock(System.Threading.SpinLock@,System.Threading.CancellationToken)">
             <summary>
             Waits on the semaphore, and returns an <see cref="T:Jcd.Threading.SpinLockResourceLock"/> that calls Release.
             </summary>
-            <param name="sem">the semaphore to use.</param>
+            <param name="spinLock">the semaphore to use.</param>
             <param name="token">A cancellation token to use during the wait.</param>
             <returns>an <see cref="T:Jcd.Threading.SpinLockResourceLock"/> that calls Release in its Dispose method.</returns>
         </member>
@@ -619,14 +619,13 @@
             <summary>
             Gets a resource lock bound to the instance of a <see cref="T:System.Threading.SpinLock"/>
             </summary>
-            <param name="sem">The <see cref="T:System.Threading.SpinLock"/> to create the resource lock for.</param>
+            <param name="spinLock">The <see cref="T:System.Threading.SpinLock"/> to create the resource lock for.</param>
             <returns>A resource lock bound to the instance of a <see cref="T:System.Threading.SpinLock"/></returns>
         </member>
         <member name="T:Jcd.Threading.SpinLockResourceLock">
             <summary>
             Provides a single-use mechanism for establishing and releasing locks on a <see cref="T:System.Threading.SpinLock"/>.
             </summary>
-            <param name="internalLock">The <see cref="T:System.Threading.SpinLock"/> to lock and release. </param>
             <remarks>
             <para>
             This struct exists to be used in conjunction with the .Lock extension method for
@@ -1790,8 +1789,8 @@
             entering and exiting the idle state. 
             </summary>
             <remarks>
-            `Stop` will shutdown the underlying thread completely, and a subsequent call to Start will
-            create a brand new thread (with associated cancellation token), while Pause and
+            `Stop` will shut down the underlying thread completely, and a subsequent call to Start will
+            create a brand-new thread (with associated cancellation token), while Pause and
             Resume will suspend the thread operations at the appropriate time in the main loop.
             </remarks>
         </member>

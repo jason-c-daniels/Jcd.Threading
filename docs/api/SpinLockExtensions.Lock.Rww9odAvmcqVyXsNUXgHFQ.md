@@ -6,15 +6,15 @@
 Waits on the semaphore, and returns an [SpinLockResourceLock](SpinLockResourceLock.md 'Jcd.Threading.SpinLockResourceLock') that calls Release.
 
 ```csharp
-public static Jcd.Threading.SpinLockResourceLock Lock(this ref System.Threading.SpinLock sem);
+public static Jcd.Threading.SpinLockResourceLock Lock(this ref System.Threading.SpinLock spinLock);
 ```
 #### Parameters
 
-<a name='Jcd.Threading.SpinLockExtensions.Lock(thisSystem.Threading.SpinLock).sem'></a>
+<a name='Jcd.Threading.SpinLockExtensions.Lock(thisSystem.Threading.SpinLock).spinLock'></a>
 
-`sem` [System.Threading.SpinLock](https://docs.microsoft.com/en-us/dotnet/api/System.Threading.SpinLock 'System.Threading.SpinLock')
+`spinLock` [System.Threading.SpinLock](https://docs.microsoft.com/en-us/dotnet/api/System.Threading.SpinLock 'System.Threading.SpinLock')
 
-the semaphore to use.
+the [System.Threading.SpinLock](https://docs.microsoft.com/en-us/dotnet/api/System.Threading.SpinLock 'System.Threading.SpinLock') to use.
 
 #### Returns
 [SpinLockResourceLock](SpinLockResourceLock.md 'Jcd.Threading.SpinLockResourceLock')  

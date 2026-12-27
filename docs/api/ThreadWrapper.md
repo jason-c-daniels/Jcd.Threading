@@ -19,8 +19,8 @@ Derived
 Implements [System.IDisposable](https://docs.microsoft.com/en-us/dotnet/api/System.IDisposable 'System.IDisposable')
 
 ### Remarks
-`Stop` will shutdown the underlying thread completely, and a subsequent call to Start will  
-create a brand new thread (with associated cancellation token), while Pause and  
+`Stop` will shut down the underlying thread completely, and a subsequent call to Start will  
+create a brand-new thread (with associated cancellation token), while Pause and  
 Resume will suspend the thread operations at the appropriate time in the main loop.
 
 | Constructors | |
