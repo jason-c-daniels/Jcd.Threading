@@ -14,8 +14,8 @@ namespace Jcd.Threading.SynchronizedValues;
 
 /// <summary>
 /// Provides a generic mechanism for setting, getting, acting on, and altering values
-/// shared among tasks and threads, utilizing a <see cref="ReaderWriterLock"/> for synchronization.
-/// Since <see cref="ReaderWriterLock"/> is thread-affine you must abide by all the usual
+/// shared among tasks and threads, utilizing a <see cref="ReaderWriterLockSlim"/> for synchronization.
+/// Since <see cref="ReaderWriterLockSlim"/> is thread-affine you must abide by all the usual
 /// behaviors of using that class. (don't dispose of it in a different thread if
 /// a lock is currently held)
 ///  
@@ -104,16 +104,19 @@ public sealed class ReaderWriterLockSlimValue<T>
    [MethodImpl(MethodImplOptions.AggressiveInlining)]
    public T GetValue()
    {
+      var lockTaken = false;
+
       try
       {
          @lock.EnterReadLock();
+         lockTaken = true;
          var result = val;
 
          return result;
       }
       finally
       {
-         @lock.ExitReadLock();
+         if (lockTaken) @lock.ExitReadLock();
       }
    }
 
@@ -126,23 +129,26 @@ public sealed class ReaderWriterLockSlimValue<T>
    /// var sv = new ReaderWriterLockSlimValue&lt;int&gt;(15);
    /// 
    /// // get the value
-   /// var result = await sv.GetValueAsync(20);
+   /// var result = await sv.GetValueAsync();
    /// 
    /// </code>
    /// </example>
    [MethodImpl(MethodImplOptions.AggressiveInlining)]
    public Task<T> GetValueAsync()
    {
+      var lockTaken = false;
+
       try
       {
          @lock.EnterReadLock();
+         lockTaken = true;
          var result = val;
 
          return Task.FromResult(result);
       }
       finally
       {
-         @lock.ExitReadLock();
+         if (lockTaken) @lock.ExitReadLock();
       }
    }
 
@@ -166,15 +172,18 @@ public sealed class ReaderWriterLockSlimValue<T>
    [MethodImpl(MethodImplOptions.AggressiveInlining)]
    public T SetValue(T value)
    {
+      var lockTaken = false;
+
       try
       {
          @lock.EnterWriteLock();
+         lockTaken = true;
 
          return val = value;
       }
       finally
       {
-         @lock.ExitWriteLock();
+         if (lockTaken) @lock.ExitWriteLock();
       }
    }
 
@@ -194,10 +203,10 @@ public sealed class ReaderWriterLockSlimValue<T>
    /// var sv = new ReaderWriterLockSlimValue&lt;int&gt;();
    /// 
    /// // increment the value by one.
-   /// var changedValue = sv.Do(x => x + 1);
+   /// var changedValue = sv.ChangeValue(x => x + 1);
    /// 
    /// // increment the value by two.
-   /// changedValue = sv.Do(x => x + 2);
+   /// changedValue = sv.ChangeValue(x => x + 2);
    /// 
    /// </code>
    /// </example>
@@ -210,7 +219,7 @@ public sealed class ReaderWriterLockSlimValue<T>
    /// var sv=new ReaderWriterLockSlimValue&lt;int&gt;(10);
    ///
    /// // deadlock yourself in a single line of code!
-   /// var changedValue = sv.Do(x=>sv.Value+10);
+   /// var changedValue = sv.ChangeValue(x=>sv.Value+10);
    /// </code>
    /// </remarks>
    [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -218,16 +227,19 @@ public sealed class ReaderWriterLockSlimValue<T>
    {
       if (func == null) return Value;
 
+      var lockTaken = false;
+
       try
       {
          @lock.EnterWriteLock();
+         lockTaken = true;
          var result = val = func(val);
 
          return result;
       }
       finally
       {
-         @lock.ExitWriteLock();
+         if (lockTaken) @lock.ExitWriteLock();
       }
    }
 

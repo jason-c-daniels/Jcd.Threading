@@ -4,8 +4,8 @@
 ## ReaderWriterLockSlimValue(T) Constructor
 
 Provides a generic mechanism for setting, getting, acting on, and altering values  
-shared among tasks and threads, utilizing a [System.Threading.ReaderWriterLock](https://docs.microsoft.com/en-us/dotnet/api/System.Threading.ReaderWriterLock 'System.Threading.ReaderWriterLock') for synchronization.  
-Since [System.Threading.ReaderWriterLock](https://docs.microsoft.com/en-us/dotnet/api/System.Threading.ReaderWriterLock 'System.Threading.ReaderWriterLock') is thread-affine you must abide by all the usual  
+shared among tasks and threads, utilizing a [System.Threading.ReaderWriterLockSlim](https://docs.microsoft.com/en-us/dotnet/api/System.Threading.ReaderWriterLockSlim 'System.Threading.ReaderWriterLockSlim') for synchronization.  
+Since [System.Threading.ReaderWriterLockSlim](https://docs.microsoft.com/en-us/dotnet/api/System.Threading.ReaderWriterLockSlim 'System.Threading.ReaderWriterLockSlim') is thread-affine you must abide by all the usual  
 behaviors of using that class. (don't dispose of it in a different thread if  
 a lock is currently held)
 

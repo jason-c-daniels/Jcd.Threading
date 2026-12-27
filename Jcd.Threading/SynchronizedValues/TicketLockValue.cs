@@ -231,16 +231,7 @@ public sealed class TicketLockValue<T>
    public async Task<T> ChangeValueAsync(Func<T, Task<T>>? func)
    {
       if (func == null) return Value;
-
-      try
-      {
-         using (await ticketLock.LockAsync())
-            return val = await func(val);
-      }
-      finally
-      {
-         ticketLock.Release();
-      }
+      using (await ticketLock.LockAsync()) return val = await func(val);
    }
 
    #endregion

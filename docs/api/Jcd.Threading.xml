@@ -731,8 +731,8 @@
         <member name="T:Jcd.Threading.SynchronizedValues.ReaderWriterLockSlimValue`1">
             <summary>
             Provides a generic mechanism for setting, getting, acting on, and altering values
-            shared among tasks and threads, utilizing a <see cref="T:System.Threading.ReaderWriterLock"/> for synchronization.
-            Since <see cref="T:System.Threading.ReaderWriterLock"/> is thread-affine you must abide by all the usual
+            shared among tasks and threads, utilizing a <see cref="T:System.Threading.ReaderWriterLockSlim"/> for synchronization.
+            Since <see cref="T:System.Threading.ReaderWriterLockSlim"/> is thread-affine you must abide by all the usual
             behaviors of using that class. (don't dispose of it in a different thread if
             a lock is currently held)
              
@@ -769,8 +769,8 @@
         <member name="M:Jcd.Threading.SynchronizedValues.ReaderWriterLockSlimValue`1.#ctor(`0)">
             <summary>
             Provides a generic mechanism for setting, getting, acting on, and altering values
-            shared among tasks and threads, utilizing a <see cref="T:System.Threading.ReaderWriterLock"/> for synchronization.
-            Since <see cref="T:System.Threading.ReaderWriterLock"/> is thread-affine you must abide by all the usual
+            shared among tasks and threads, utilizing a <see cref="T:System.Threading.ReaderWriterLockSlim"/> for synchronization.
+            Since <see cref="T:System.Threading.ReaderWriterLockSlim"/> is thread-affine you must abide by all the usual
             behaviors of using that class. (don't dispose of it in a different thread if
             a lock is currently held)
              
@@ -850,7 +850,7 @@
             var sv = new ReaderWriterLockSlimValue&lt;int&gt;(15);
             
             // get the value
-            var result = await sv.GetValueAsync(20);
+            var result = await sv.GetValueAsync();
             
             </code>
             </example>
@@ -891,10 +891,10 @@
              var sv = new ReaderWriterLockSlimValue&lt;int&gt;();
              
              // increment the value by one.
-             var changedValue = sv.Do(x => x + 1);
+             var changedValue = sv.ChangeValue(x => x + 1);
              
              // increment the value by two.
-             changedValue = sv.Do(x => x + 2);
+             changedValue = sv.ChangeValue(x => x + 2);
              
              </code>
              </example>
@@ -907,7 +907,7 @@
              var sv=new ReaderWriterLockSlimValue&lt;int&gt;(10);
             
              // deadlock yourself in a single line of code!
-             var changedValue = sv.Do(x=>sv.Value+10);
+             var changedValue = sv.ChangeValue(x=>sv.Value+10);
              </code>
              </remarks>
         </member>
@@ -987,7 +987,7 @@
             var sv = new SemaphoreSlimValue&lt;int&gt;(15);
             
             // get the value
-            var result = sv.GetValue(20);
+            var result = sv.GetValue();
             
             </code>
             </example>
@@ -1015,13 +1015,13 @@
             <returns>The provided value.</returns>
             <example>
             <code>
-            var sv = new SemaphoreSlimValue&lt;int&gt;();
+            var sv = new SemaphoreSlimValue&lt;int&gt;(11);
             
             // set the value to 10.
             var result = sv.SetValue(10);
             
             // set the value to 20.
-            setValue = sv.SetValue(20);
+            result = sv.SetValue(20);
             
             </code>
             </example>

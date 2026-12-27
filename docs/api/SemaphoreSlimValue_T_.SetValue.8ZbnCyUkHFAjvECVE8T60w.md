@@ -23,11 +23,11 @@ The provided value.
 ### Example
   
 ```csharp  
-var sv = new SemaphoreSlimValue<int>();  
+var sv = new SemaphoreSlimValue<int>(11);  
   
 // set the value to 10.  
 var result = sv.SetValue(10);  
   
 // set the value to 20.  
-setValue = sv.SetValue(20);  
+result = sv.SetValue(20);  
 ```

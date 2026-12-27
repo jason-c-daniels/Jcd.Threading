@@ -30,7 +30,7 @@ public class ReaderWriterLockSlimValueOperations : IDisposable
 
    [Benchmark]
    public Task<int> UsingSynchronizedValue_ReadValueAsync() { return sv.GetValueAsync(); }
-   
+
    protected virtual void Dispose(bool disposing)
    {
       // doing this pattern to make SonarCloud shut up ... it's good, but lots LOTS of false positives.

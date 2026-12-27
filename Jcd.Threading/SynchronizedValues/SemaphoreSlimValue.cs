@@ -95,23 +95,26 @@ public sealed class SemaphoreSlimValue<T> : IDisposable
    /// var sv = new SemaphoreSlimValue&lt;int&gt;(15);
    /// 
    /// // get the value
-   /// var result = sv.GetValue(20);
+   /// var result = sv.GetValue();
    /// 
    /// </code>
    /// </example>
    [MethodImpl(MethodImplOptions.AggressiveInlining)]
    public T GetValue()
    {
+      var lockTaken = false;
+
       try
       {
          sem.Wait();
+         lockTaken = true;
          var result = val;
 
          return result;
       }
       finally
       {
-         sem.Release();
+         if (lockTaken) sem.Release();
       }
    }
 
@@ -131,16 +134,19 @@ public sealed class SemaphoreSlimValue<T> : IDisposable
    [MethodImpl(MethodImplOptions.AggressiveInlining)]
    public Task<T> GetValueAsync()
    {
+      var lockTaken = false;
+
       try
       {
          sem.Wait();
+         lockTaken = true;
          var result = val;
 
          return Task.FromResult(result);
       }
       finally
       {
-         sem.Release();
+         if (lockTaken) sem.Release();
       }
    }
 
@@ -151,29 +157,32 @@ public sealed class SemaphoreSlimValue<T> : IDisposable
    /// <returns>The provided value.</returns>
    /// <example>
    /// <code>
-   /// var sv = new SemaphoreSlimValue&lt;int&gt;();
+   /// var sv = new SemaphoreSlimValue&lt;int&gt;(11);
    /// 
    /// // set the value to 10.
    /// var result = sv.SetValue(10);
    /// 
    /// // set the value to 20.
-   /// setValue = sv.SetValue(20);
+   /// result = sv.SetValue(20);
    /// 
    /// </code>
    /// </example>
    [MethodImpl(MethodImplOptions.AggressiveInlining)]
    public T SetValue(T value)
    {
+      var lockTaken = false;
+
       try
       {
          sem.Wait();
+         lockTaken = true;
          var result = val = value;
 
          return result;
       }
       finally
       {
-         sem.Release();
+         if (lockTaken) sem.Release();
       }
    }
 
@@ -197,16 +206,19 @@ public sealed class SemaphoreSlimValue<T> : IDisposable
    [MethodImpl(MethodImplOptions.AggressiveInlining)]
    public Task<T> SetValueAsync(T value)
    {
+      var lockTaken = false;
+
       try
       {
          sem.Wait();
+         lockTaken = true;
          var result = val = value;
 
          return Task.FromResult(result);
       }
       finally
       {
-         sem.Release();
+         if (lockTaken) sem.Release();
       }
    }
 
@@ -249,17 +261,19 @@ public sealed class SemaphoreSlimValue<T> : IDisposable
    public T ChangeValue(Func<T, T>? func)
    {
       if (func == null) return Value;
+      var lockTaken = false;
 
       try
       {
          sem.Lock();
+         lockTaken = true;
          var result = val = func(val);
 
          return result;
       }
       finally
       {
-         sem.Release();
+         if (lockTaken) sem.Release();
       }
    }
 
@@ -301,17 +315,19 @@ public sealed class SemaphoreSlimValue<T> : IDisposable
    public async Task<T> ChangeValueAsync(Func<T, Task<T>>? func)
    {
       if (func == null) return Value;
+      var lockTaken = false;
 
       try
       {
          await sem.LockAsync();
+         lockTaken = true;
          var result = val = await func(val);
 
          return result;
       }
       finally
       {
-         sem.Release();
+         if (lockTaken) sem.Release();
       }
    }
 

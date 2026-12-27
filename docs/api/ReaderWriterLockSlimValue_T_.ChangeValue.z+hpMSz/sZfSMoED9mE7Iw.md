@@ -30,10 +30,10 @@ Standard usage: pass in a function to manipulate the current value.
 var sv = new ReaderWriterLockSlimValue<int>();  
   
 // increment the value by one.  
-var changedValue = sv.Do(x => x + 1);  
+var changedValue = sv.ChangeValue(x => x + 1);  
   
 // increment the value by two.  
-changedValue = sv.Do(x => x + 2);  
+changedValue = sv.ChangeValue(x => x + 2);  
 ```
 
 ### Remarks
@@ -45,5 +45,5 @@ changedValue = sv.Do(x => x + 2);
 var sv=new ReaderWriterLockSlimValue<int>(10);  
   
 // deadlock yourself in a single line of code!  
-var changedValue = sv.Do(x=>sv.Value+10);  
+var changedValue = sv.ChangeValue(x=>sv.Value+10);  
 ```

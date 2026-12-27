@@ -10,8 +10,9 @@ BenchmarkDotNet v0.13.12, Windows 11 (10.0.22631.3155/23H2/2023Update/SunValley3
 MaxIterationCount=11  MinIterationCount=9  WarmupCount=1  
 
 ```
-| Method                                 | Runtime              | Mean      | Error    | StdDev   | Ratio | RatioSD |
-|--------------------------------------- |--------------------- |----------:|---------:|---------:|------:|--------:|
+
+| Method                                 | Runtime              |      Mean |    Error |   StdDev | Ratio | RatioSD |
+|----------------------------------------|----------------------|----------:|---------:|---------:|------:|--------:|
 | DirectCallsToTicket_ReadValue          | .NET 8.0             |  13.66 ns | 0.160 ns | 0.095 ns |  1.00 |    0.00 |
 | DirectCallsToTicket_ReadValue          | .NET Framework 4.6.2 |  16.52 ns | 0.083 ns | 0.049 ns |  1.21 |    0.01 |
 |                                        |                      |           |          |          |       |         |
