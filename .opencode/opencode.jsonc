@@ -1,0 +1,9 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "lsp": true,
+  "permissions": [
+      { "action": "shell", "resource": "dotnet test *", "effect": "allow" },
+      { "action": "shell", "resource": "dotnet run *", "effect": "allow" },
+      { "action": "shell", "resource": "run-benchmarks *", "effect": "allow" },
+   ]
+}

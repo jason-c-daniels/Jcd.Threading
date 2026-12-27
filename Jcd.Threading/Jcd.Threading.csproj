@@ -4,7 +4,7 @@
       <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
       <Title>Jcd.Threading</Title>
       <Authors>Jason C. Daniels</Authors>
-      <Description>A *netstandard2.0* library that provides utility classes to aid with thread creation, task scheduling and using synchronization primitives.</Description>
+      <Description>A *netstandard2.0* (net6,7,8,9, and 10) library that provides utility classes to aid with thread creation, task scheduling and using synchronization primitives.</Description>
       <Copyright>2023 to 2024</Copyright>
       <PackageProjectUrl>https://github.com/jason-c-daniels/Jcd.Threading</PackageProjectUrl>
       <PackageLicenseUrl>https://github.com/jason-c-daniels/Jcd.Threading/blob/main/LICENSE</PackageLicenseUrl>
@@ -40,7 +40,7 @@
    </PropertyGroup>
 
    <PropertyGroup Label="Debug Build Configuration" Condition=" '$(Configuration)' == 'Debug' ">
-      <DocumentationFile Condition="'$(TargetFramework)' == 'net7.0'">..\docs\api\Jcd.Threading.xml</DocumentationFile>
+      <DocumentationFile Condition="'$(TargetFramework)' == 'net10.0'">..\docs\api\Jcd.Threading.xml</DocumentationFile>
    </PropertyGroup>
 
    <PropertyGroup Label="Release Build Configuration" Condition=" '$(Configuration)' == 'Release' ">
