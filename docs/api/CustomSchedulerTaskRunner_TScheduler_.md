@@ -18,6 +18,14 @@ public static class CustomSchedulerTaskRunner<TScheduler>
 
 Inheritance [System.Object](https://docs.microsoft.com/en-us/dotnet/api/System.Object 'System.Object') &#129106; CustomSchedulerTaskRunner<TScheduler>
 
+### Remarks
+As an application-lifecycle-bound singelton, any scheduler you instantiate with this must  
+will live the lifetime of the application. This is of particular concern for applications  
+where ephemeral custom [System.Threading.Tasks.TaskScheduler](https://docs.microsoft.com/en-us/dotnet/api/System.Threading.Tasks.TaskScheduler 'System.Threading.Tasks.TaskScheduler') implementations may be needed, such as sandboxing...etc.  
+Without the right implementation for your scheduler you could deplete the host system of threads.  
+Therefore, it's recommended you carefully consider if this class is right for you, if you  
+plan on using ephemeral custom [System.Threading.Tasks.TaskScheduler](https://docs.microsoft.com/en-us/dotnet/api/System.Threading.Tasks.TaskScheduler 'System.Threading.Tasks.TaskScheduler') instances.
+
 | Properties | |
 | :--- | :--- |
 | [Scheduler](CustomSchedulerTaskRunner_TScheduler_.Scheduler.md 'Jcd.Threading.Tasks.CustomSchedulerTaskRunner<TScheduler>.Scheduler') | The [System.Threading.Tasks.TaskScheduler](https://docs.microsoft.com/en-us/dotnet/api/System.Threading.Tasks.TaskScheduler 'System.Threading.Tasks.TaskScheduler') used to schedule and execute tasks. |

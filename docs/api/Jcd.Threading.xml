@@ -1563,6 +1563,14 @@
             A singleton <see cref="T:System.Threading.Tasks.TaskScheduler"/> bound task runner. It ensures all tasks it creates
             are registered with either its own, or a user provided <see cref="T:System.Threading.Tasks.TaskScheduler"/>.
             </summary>
+            <remarks>
+            As an application-lifecycle-bound singelton, any scheduler you instantiate with this must
+            will live the lifetime of the application. This is of particular concern for applications
+            where ephemeral custom <see cref="T:System.Threading.Tasks.TaskScheduler"/> implementations may be needed, such as sandboxing...etc.
+            Without the right implementation for your scheduler you could deplete the host system of threads.
+            Therefore, it's recommended you carefully consider if this class is right for you, if you
+            plan on using ephemeral custom <see cref="T:System.Threading.Tasks.TaskScheduler"/> instances.
+            </remarks>
         </member>
         <member name="P:Jcd.Threading.Tasks.CustomSchedulerTaskRunner`1.Scheduler">
             <summary>

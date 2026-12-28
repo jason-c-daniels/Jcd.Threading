@@ -24,7 +24,7 @@ USER: AS DESIGNED -- What you're stating is a concern about a caller misusing Sp
 
 6. ReaderWriterLockSlimResourceLock.Wait() never calls LockAcquired() (:28-53), so IsLocked — documented at IResourceLock.cs:20 as "indicates if the lock was acquired by this IResourceLock" — is permanently false for this type, unlike its three siblings. Its Release() (:75-84) also exits every lock type held regardless of intent, and Wait(token) (:57-63) discards Wait()'s result.
 
-USER: Well. fuck me. that's bad.
+USER: Well. that's bad.
 
 7. ThreadWrapper.CreateThread ignores TrySetApartmentState's result (:131-132). A failed STA request silently runs MTA — and the README's headline example passes ApartmentState.STA.
 
@@ -32,7 +32,7 @@ USER" Oops. Yup. That's bad.
 
 8. ThreadWrapper.IsStarted (:259) is a plain bool written by external threads (Start/Stop) and by the worker thread (PerformThreadStateCleanup:289) with no synchronization or visibility guarantee.
 
-USER: Ahh shit. This was meant to be wrapped by a ReaderWriterLockSlimValue... I never got around to that. Good catch
+USER: Ahh wow. This was meant to be wrapped by a ReaderWriterLockSlimValue... I never got around to that. Good catch
 
 ## Medium — API & consistency
 
@@ -42,7 +42,7 @@ USER: Noted and changed.
 
 10. Four copy-pasted *Value<T> classes — SpinLockValue 323, SemaphoreSlimValue 335, TicketLockValue 238, ReaderWriterLockSlimValue 247 lines — with duplicated remarks and duplicated test suites (identical method names across all four test files). They have already drifted: async-ness, Disposable, and LockAcquired usage differ.
 
-USER: This is not an issue. Each class that they're wrapping has varying concerns with their implementations. I can't make MS make their shit consistent. The wrappers as the documentation clearly states are here to allow consumers to select a locking mechanism of their choice, for their use case, that synchronizes access to simple values. So, yes since they follow the same pattern their code is gonna be real fuckin similar. By itself, this is not a flaw in MY code. I recently removed SetValueAsync and ChangeValueAsync from ReaderWriterLockSlimValue because MS fucked up ReaderWriterLockSlim, it's thread affine. So continuations can happen on the wrong thread, meaning shit will fail. That's not my doing. I didn't make the architectural errors that MS did. They could have captured synchronization context instead of thread. They didn't. They fucked this up. That drift is MS's fault. I'm not writing my own version of that core class. Not what this library is for. 
+USER: This is not an issue. Each class that they're wrapping has varying concerns with their implementations. I'm not writing my own version of these core classes to satisfy this manufactured want. Not what this library is for. 
 
 11. Disposable inconsistency vs docs. ReaderWriterLockSlimValue:51 and SemaphoreSlimValue:59 are Disposable; SpinLockValue:45 and TicketLockValue:40 are not — yet all four carry the same boilerplate remark "requires Dispose to be called… implement IDisposable or call it directly" (SpinLockValue.cs:33-37, TicketLockValue.cs:28-32), which is inaccurate for the latter two.
 
@@ -50,7 +50,7 @@ USER: Oops. Copy and paste error on the docs. Addressed. Not a medium severity i
 
 12. SpinLockResourceLock re-implements the state machine privately (:143-188) instead of reusing ResourceLockBase, so BeginWait/EndWait/LockAcquired/ReleaseLock now exist in four places.
 
-USER: NON-ISSUE: SpinLock's are a struct. You can't reuse shit meant for classes on structs, with resource management. Period the end. 
+USER: NON-ISSUE: SpinLock's are a struct. You can't reuse stuff meant for classes on structs, with resource management. Period the end. 
 
 13. CustomSchedulerTaskRunner<T>.Scheduler (CustomSchedulerTaskRunner.cs:21) is a per-type static singleton that is never disposed — for thread-owning scheduler types it leaks those threads for the process lifetime.
 
@@ -59,7 +59,7 @@ ones own custom task schedulers are likely a very small concern relative to the 
 hot-load plugins/sandboxes, compute clusters...etc.) And even then one /could/ make their own scheduler that disposes of threads
 when idle long enough, making it so even then there's no big issue -- in all cases an end consumer concern to manage.
 
-It needs to be documented, however.
+USER: Addressed in class level documentation.
 
 14. ItemProcessor ctor calls Start() (:58) after the ThreadWrapper base ctor already did (:70) — dead code behind if (IsStarted) return.
 
@@ -103,7 +103,7 @@ USER: I'm going to make a copy of the unit test project that forces the use of t
 
 23. README example 3 (:59-104) has four defects: const int initial=20 vs initialValue; StopWatch.StartNew() (type is Stopwatch); var rt1 declared twice (:79,:91); rt2 used at :103 but never declared.
 
-USER: Addressed.All fixed now. Except `const initial=20;`. That is a hallucination. The file actually reads `const initialValue=20;` and has for a while.
+USER: Addressed. All fixed except for `const initial=20;`. That was a hallucination.
 
 24. README claims targets that aren't built. Line 3 says "netstandard2.0 library"; csproj Description says "netstandard2.0 (net6,7,8,9, and 10)" — but TargetFrameworks is net10.0;net8.0;netstandard2.0 (:30), making the net6/7/9 REF_STRUCT_SUPPORT conditions (:35-39) dead.
 
@@ -126,7 +126,7 @@ USER: Addressed and confirmed.
 
 27. Doc links: README uses …/tree/main/docs/api/X.md where GitHub's file URL is …/blob/main/…, and :107 has a doubled slash (tree/main//EXAMPLES.md). The linked files themselves all exist — verified index.md, TaskSchedulerExtensions.md, IdleTaskScheduler.md, ThreadWrapper.md, ItemProcessor_TItem_.md, SemaphoreSlimExtensions.md, ReaderWriterLockSlimValue_T_.md.
 
-USER: These are generated by the documentation generator. They actually resolve fine in github. I'm not fucking with that tool unless I have to. It's a nightmare everytime they upgrade some aspect, and the docs are awful.
+USER: These are generated by the documentation generator. They actually resolve fine in github. I'm not messing with that tool unless I have to. It's a nightmare everytime they upgrade some aspect, and the docs are awful.
 
 28. DEBUG-only console spam: ItemProcessor.GetQueueLock() prints a full stack trace per queue op (:173-176), and IdleTaskScheduler.QueueTask logs scheduler+stacktrace+thread per task (:135-143).
 

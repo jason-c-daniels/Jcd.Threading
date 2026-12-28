@@ -12,6 +12,14 @@ namespace Jcd.Threading.Tasks;
 /// A singleton <see cref="TaskScheduler"/> bound task runner. It ensures all tasks it creates
 /// are registered with either its own, or a user provided <see cref="TaskScheduler"/>.
 /// </summary>
+/// <remarks>
+/// As an application-lifecycle-bound singelton, any scheduler you instantiate with this must
+/// will live the lifetime of the application. This is of particular concern for applications
+/// where ephemeral custom <see cref="TaskScheduler"/> implementations may be needed, such as sandboxing...etc.
+/// Without the right implementation for your scheduler you could deplete the host system of threads.
+/// Therefore, it's recommended you carefully consider if this class is right for you, if you
+/// plan on using ephemeral custom <see cref="TaskScheduler"/> instances.
+/// </remarks>
 public static class CustomSchedulerTaskRunner<TScheduler>
    where TScheduler : TaskScheduler, new()
 {
