@@ -144,7 +144,7 @@ public ref struct SpinLockResourceLock
    {
       if (IsLocked)
          throw new
-            InvalidOperationException($"{nameof(LockAcquired)} may not called twice in a row without first calling Release"
+            InvalidOperationException($"{nameof(LockAcquired)} may not be called twice in a row without first calling Release"
                                      );
 
       return IsLocked = true;

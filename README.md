@@ -1,6 +1,6 @@
 # Jcd.Threading
 
-A *netstandard2.0* library that provides utility classes to help simplify some
+A dotnet (*netstandard2.0*, *net8.0*, and *net10.*) library that provides utility classes to help simplify some
 aspects of multi-threading and synchronization.
 
 Read the [API documentation](https://github.com/jason-c-daniels/Jcd.Threading/tree/main/docs/api/index.md) carefully.
@@ -64,7 +64,7 @@ var rwlsv = new ReaderWriterLockSlimValue<int>(initialValue);
 
 // writer thread.
 var wt = Task.Run(()=>{
-   var sw = StopWatch.StartNew();
+   var sw = Stopwatch.StartNew();
    int i=0;
    do
    {
@@ -77,9 +77,9 @@ var wt = Task.Run(()=>{
 
 // reader thread 1.
 var rt1 = Task.Run(()=>{
-   var sw=StopWatch.StartNew();
+   var sw=Stopwatch.StartNew();
    do
-   {
+   
       // here we read the data maintained by the writer thread, blocking writes as its read.
       Console.WriteLine($"[1] The count is: {rwlsv.Value}");
       Thread.Sleep(71); 
@@ -88,8 +88,8 @@ var rt1 = Task.Run(()=>{
 });
 
 // reader thread 2.
-var rt1 = Task.Run(()=>{
-   var sw=StopWatch.StartNew();
+var rt2 = Task.Run(()=>{
+   var sw=Stopwatch.StartNew();
    do
    {
       // here we read the data maintained by the writer thread, blocking writes as its read.

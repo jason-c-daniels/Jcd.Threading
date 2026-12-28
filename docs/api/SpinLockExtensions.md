@@ -7,7 +7,7 @@ Provides extension methods to simplify using a [System.Threading.SpinLock](https
 to ensure the correct pairing of calls to of Wait and Release.
 
 ```csharp
-internal static class SpinLockExtensions
+public static class SpinLockExtensions
 ```
 
 Inheritance [System.Object](https://docs.microsoft.com/en-us/dotnet/api/System.Object 'System.Object') &#129106; SpinLockExtensions

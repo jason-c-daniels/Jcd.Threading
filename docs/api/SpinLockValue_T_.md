@@ -31,11 +31,6 @@ In cases where the pair/tuple must be consistent at all times across all accesse
 consider creating a struct containing the necessary fields/properties and wrapping  
 that in a [SpinLockValue&lt;T&gt;](SpinLockValue_T_.md 'Jcd.Threading.SynchronizedValues.SpinLockValue<T>') instead of each individual field/property.  
   
-As well this implementation uses [System.Threading.SpinLock](https://docs.microsoft.com/en-us/dotnet/api/System.Threading.SpinLock 'System.Threading.SpinLock') and requires `Dispose` to be  
-called. Either implement [System.IDisposable](https://docs.microsoft.com/en-us/dotnet/api/System.IDisposable 'System.IDisposable') or call it directly at the appropriate  
-time. See the documentation for [ChangeValue(Func&lt;T,T&gt;)](SpinLockValue_T_.ChangeValue.fzSMSgQRRnf+ac/joKOCjw.md 'Jcd.Threading.SynchronizedValues.SpinLockValue<T>.ChangeValue(System.Func<T,T>)'), [ChangeValueAsync(Func&lt;T,Task&lt;T&gt;&gt;)](SpinLockValue_T_.ChangeValueAsync.+dJENL57TL4Y0b8UwkPs+Q.md 'Jcd.Threading.SynchronizedValues.SpinLockValue<T>.ChangeValueAsync(System.Func<T,System.Threading.Tasks.Task<T>>)'),  
-for recursive reentrancy considerations. <i>(i.e. don't try it!)</i>  
-  
 NB: If using a reference type for the underlying value, ensure your reference  
 type appropriately synchronizes access to its own data. In this case these  
 types only restrict access to the reference, not the data contained within  

@@ -44,7 +44,7 @@ public abstract class ResourceLockBase : IResourceLock
    {
       if (IsLocked)
          throw new
-            InvalidOperationException($"{nameof(LockAcquired)} may not called twice in a row without first calling Release"
+            InvalidOperationException($"{nameof(LockAcquired)} may not be called twice in a row without first calling Release"
                                      );
 
       return IsLocked = true;
@@ -83,9 +83,7 @@ public abstract class ResourceLockBase : IResourceLock
    protected void BeginWait()
    {
       if (IsLocked || IsWaiting)
-         throw new
-            InvalidOperationException($"{nameof(BeginWait)} may not be waited on twice in a row, without first calling Release."
-                                     );
+         throw new InvalidOperationException($"{nameof(BeginWait)} may not be waited on twice in a row, without first calling Release.");
       IsWaiting  = true;
       IsReleased = false;
    }

@@ -67,7 +67,7 @@ namespace Jcd.Threading;
 /// the lock needs to be held.
 /// </para>
 /// </remarks>
-internal static class SpinLockExtensions
+public static class SpinLockExtensions
 {
    /// <summary>
    /// Acquires exclusive access to the spinLock and executes the provided action.

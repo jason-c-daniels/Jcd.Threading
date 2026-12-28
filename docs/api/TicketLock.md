@@ -23,7 +23,7 @@ For further reading see the [Wikipedia Article on Ticket locks](https://en.wikip
 | Properties | |
 | :--- | :--- |
 | [CurrentCount](TicketLock.CurrentCount.md 'Jcd.Threading.TicketLock.CurrentCount') | The total number of pending tickets. |
-| [MaxTicketCount](TicketLock.MaxTicketCount.md 'Jcd.Threading.TicketLock.MaxTicketCount') | The maximum number of possible tickets. (At 1 per 20ms this should last 350 years of continuous run time.) |
+| [MaxTicketCount](TicketLock.MaxTicketCount.md 'Jcd.Threading.TicketLock.MaxTicketCount') | The maximum number of possible tickets. (At 1 per 20ms this should last ~5.8 billion years of continuous run time.) |
 | [NowServing](TicketLock.NowServing.md 'Jcd.Threading.TicketLock.NowServing') | The ticket currently holding the lock. |
 
 | Methods | |

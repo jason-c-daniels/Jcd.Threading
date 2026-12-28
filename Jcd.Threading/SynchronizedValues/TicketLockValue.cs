@@ -25,12 +25,6 @@ namespace Jcd.Threading.SynchronizedValues;
 /// that in a <see cref="TicketLockValue{T}"/> instead of each individual field/property.
 /// </para>
 /// <para>
-/// As well this implementation uses <see cref="TicketLock"/> and requires `Dispose` to be
-/// called. Either implement <see cref="IDisposable"/> or call it directly at the appropriate
-/// time. See the documentation for <see cref="ChangeValue"/>, <see cref="ChangeValueAsync"/>,
-/// for recursive reentrancy considerations. <i>(i.e. don't try it!)</i>
-/// </para>
-/// <para>
 /// NB: If using a reference type for the underlying value, ensure your reference
 /// type appropriately synchronizes access to its own data. In this case these
 /// types only restrict access to the reference, not the data contained within
@@ -70,7 +64,7 @@ public sealed class TicketLockValue<T>
    /// var sv = new TicketLockedValue&lt;int&gt;(15);
    /// 
    /// // get the value
-   /// setValue = sv.GetValue(20);
+   /// setValue = sv.GetValue();
    /// 
    /// </code>
    /// </example>
@@ -90,7 +84,7 @@ public sealed class TicketLockValue<T>
    /// var sv = new TicketLockedValue&lt;int&gt;(15);
    /// 
    /// // get the value
-   /// var result = await sv.GetValueAsync(20);
+   /// var result = await sv.GetValueAsync();
    /// 
    /// </code>
    /// </example>
@@ -165,10 +159,10 @@ public sealed class TicketLockValue<T>
    /// var sv = new TicketLockValue&lt;int&gt;();
    /// 
    /// // increment the value by one.
-   /// var changedValue = sv.Do(x => x + 1);
+   /// var changedValue = sv.ChangeValue(x => x + 1);
    /// 
    /// // increment the value by two.
-   /// changedValue = sv.Do(x => x + 2);
+   /// changedValue = sv.ChangeValue(x => x + 2);
    /// 
    /// </code>
    /// </example>

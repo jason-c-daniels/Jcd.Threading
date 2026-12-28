@@ -97,7 +97,7 @@ public sealed class ReaderWriterLockSlimValue<T>
    /// var sv = new ReaderWriterLockSlimValue&lt;int&gt;(15);
    /// 
    /// // get the value
-   /// var result = sv.GetValue(20);
+   /// var result = sv.GetValue();
    /// 
    /// </code>
    /// </example>

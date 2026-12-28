@@ -127,7 +127,7 @@ public sealed class SemaphoreSlimValue<T> : IDisposable
    /// var sv = new SemaphoreSlimValue&lt;int&gt;(15);
    /// 
    /// // get the value
-   /// var result = await sv.GetValueAsync(20);
+   /// var result = await sv.GetValueAsync();
    /// 
    /// </code>
    /// </example>

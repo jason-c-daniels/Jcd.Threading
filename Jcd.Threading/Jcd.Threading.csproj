@@ -4,7 +4,7 @@
       <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
       <Title>Jcd.Threading</Title>
       <Authors>Jason C. Daniels</Authors>
-      <Description>A *netstandard2.0* (net6,7,8,9, and 10) library that provides utility classes to aid with thread creation, task scheduling and using synchronization primitives.</Description>
+      <Description>A *netstandard2.0* (8.0 and 10.0) library that provides utility classes to aid with thread creation, task scheduling and using synchronization primitives.</Description>
       <Copyright>2023 to 2024</Copyright>
       <PackageProjectUrl>https://github.com/jason-c-daniels/Jcd.Threading</PackageProjectUrl>
       <PackageLicenseUrl>https://github.com/jason-c-daniels/Jcd.Threading/blob/main/LICENSE</PackageLicenseUrl>

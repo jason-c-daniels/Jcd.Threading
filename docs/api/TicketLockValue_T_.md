@@ -31,11 +31,6 @@ In cases where the pair/tuple must be consistent at all times across all accesse
 consider creating a struct containing the necessary fields/properties and wrapping  
 that in a [TicketLockValue&lt;T&gt;](TicketLockValue_T_.md 'Jcd.Threading.SynchronizedValues.TicketLockValue<T>') instead of each individual field/property.  
   
-As well this implementation uses [TicketLock](TicketLock.md 'Jcd.Threading.TicketLock') and requires `Dispose` to be  
-called. Either implement [System.IDisposable](https://docs.microsoft.com/en-us/dotnet/api/System.IDisposable 'System.IDisposable') or call it directly at the appropriate  
-time. See the documentation for [ChangeValue(Func&lt;T,T&gt;)](TicketLockValue_T_.ChangeValue.6lXEnT5Pt8Em1e6VS5RuIw.md 'Jcd.Threading.SynchronizedValues.TicketLockValue<T>.ChangeValue(System.Func<T,T>)'), [ChangeValueAsync(Func&lt;T,Task&lt;T&gt;&gt;)](TicketLockValue_T_.ChangeValueAsync.VsMLRzkQWJhOpFuMjrK6lQ.md 'Jcd.Threading.SynchronizedValues.TicketLockValue<T>.ChangeValueAsync(System.Func<T,System.Threading.Tasks.Task<T>>)'),  
-for recursive reentrancy considerations. <i>(i.e. don't try it!)</i>  
-  
 NB: If using a reference type for the underlying value, ensure your reference  
 type appropriately synchronizes access to its own data. In this case these  
 types only restrict access to the reference, not the data contained within  

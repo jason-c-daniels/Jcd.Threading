@@ -18,7 +18,7 @@ namespace Jcd.Threading;
 /// This will ensure the lock is held for no more time than necessary.
 /// 
 /// Contrast this with a using declaration where a method may grow in length over time,
-/// and and execution time. Usually most of the lines in those methods shouldn't hold
+/// and execution time. Usually most of the lines in those methods shouldn't hold
 /// the lock. The reason is the longer a lock is held, the more contention there will be.
 /// And large scale contention for resources adversely impacts performance application
 /// performance.

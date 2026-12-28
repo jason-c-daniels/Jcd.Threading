@@ -156,7 +156,7 @@
             This will ensure the lock is held for no more time than necessary.
             
             Contrast this with a using declaration where a method may grow in length over time,
-            and and execution time. Usually most of the lines in those methods shouldn't hold
+            and execution time. Usually most of the lines in those methods shouldn't hold
             the lock. The reason is the longer a lock is held, the more contention there will be.
             And large scale contention for resources adversely impacts performance application
             performance.
@@ -383,7 +383,7 @@
         <member name="T:Jcd.Threading.SemaphoreSlimExtensions">
             <summary>
             Provides extension methods to simplify using a <see cref="T:System.Threading.SemaphoreSlim"/>
-            to ensure the correct pairing of calls to of Enter and Exit.
+            to ensure the correct pairing of calls to Wait and Release.
             </summary>
             <remarks>
             <para>
@@ -391,7 +391,7 @@
             This will ensure the lock is held for no more time than necessary.
             
             Contrast this with a using declaration where a method may grow in length over time,
-            and and execution time. Usually most of the lines in those methods shouldn't hold
+            and execution time. Usually most of the lines in those methods shouldn't hold
             the lock. The reason is the longer a lock is held, the more contention there will be.
             And large scale contention for resources adversely impacts performance application
             performance.
@@ -834,7 +834,7 @@
             var sv = new ReaderWriterLockSlimValue&lt;int&gt;(15);
             
             // get the value
-            var result = sv.GetValue(20);
+            var result = sv.GetValue();
             
             </code>
             </example>
@@ -1001,7 +1001,7 @@
             var sv = new SemaphoreSlimValue&lt;int&gt;(15);
             
             // get the value
-            var result = await sv.GetValueAsync(20);
+            var result = await sv.GetValueAsync();
             
             </code>
             </example>
@@ -1137,12 +1137,6 @@
             that in a <see cref="T:Jcd.Threading.SynchronizedValues.SpinLockValue`1"/> instead of each individual field/property.
             </para>
             <para>
-            As well this implementation uses <see cref="T:System.Threading.SpinLock"/> and requires `Dispose` to be
-            called. Either implement <see cref="T:System.IDisposable"/> or call it directly at the appropriate
-            time. See the documentation for <see cref="M:Jcd.Threading.SynchronizedValues.SpinLockValue`1.ChangeValue(System.Func{`0,`0})"/>, <see cref="M:Jcd.Threading.SynchronizedValues.SpinLockValue`1.ChangeValueAsync(System.Func{`0,System.Threading.Tasks.Task{`0}})"/>,
-            for recursive reentrancy considerations. <i>(i.e. don't try it!)</i>
-            </para>
-            <para>
             NB: If using a reference type for the underlying value, ensure your reference
             type appropriately synchronizes access to its own data. In this case these
             types only restrict access to the reference, not the data contained within
@@ -1174,7 +1168,7 @@
             var sv = new SpinLockValue&lt;int&gt;(15);
             
             // get the value
-            setValue = sv.GetValue(20);
+            setValue = sv.GetValue();
             
             </code>
             </example>
@@ -1189,7 +1183,7 @@
             var sv = new SpinLockValue&lt;int&gt;(15);
             
             // get the value
-            var result = await sv.GetValueAsync(20);
+            var result = await sv.GetValueAsync();
             
             </code>
             </example>
@@ -1325,12 +1319,6 @@
             that in a <see cref="T:Jcd.Threading.SynchronizedValues.TicketLockValue`1"/> instead of each individual field/property.
             </para>
             <para>
-            As well this implementation uses <see cref="T:Jcd.Threading.TicketLock"/> and requires `Dispose` to be
-            called. Either implement <see cref="T:System.IDisposable"/> or call it directly at the appropriate
-            time. See the documentation for <see cref="M:Jcd.Threading.SynchronizedValues.TicketLockValue`1.ChangeValue(System.Func{`0,`0})"/>, <see cref="M:Jcd.Threading.SynchronizedValues.TicketLockValue`1.ChangeValueAsync(System.Func{`0,System.Threading.Tasks.Task{`0}})"/>,
-            for recursive reentrancy considerations. <i>(i.e. don't try it!)</i>
-            </para>
-            <para>
             NB: If using a reference type for the underlying value, ensure your reference
             type appropriately synchronizes access to its own data. In this case these
             types only restrict access to the reference, not the data contained within
@@ -1360,7 +1348,7 @@
             var sv = new TicketLockedValue&lt;int&gt;(15);
             
             // get the value
-            setValue = sv.GetValue(20);
+            setValue = sv.GetValue();
             
             </code>
             </example>
@@ -1375,7 +1363,7 @@
             var sv = new TicketLockedValue&lt;int&gt;(15);
             
             // get the value
-            var result = await sv.GetValueAsync(20);
+            var result = await sv.GetValueAsync();
             
             </code>
             </example>
@@ -1435,10 +1423,10 @@
              var sv = new TicketLockValue&lt;int&gt;();
              
              // increment the value by one.
-             var changedValue = sv.Do(x => x + 1);
+             var changedValue = sv.ChangeValue(x => x + 1);
              
              // increment the value by two.
-             changedValue = sv.Do(x => x + 2);
+             changedValue = sv.ChangeValue(x => x + 2);
              
              </code>
              </example>
@@ -2020,7 +2008,7 @@
         </member>
         <member name="P:Jcd.Threading.TicketLock.MaxTicketCount">
             <summary>
-            The maximum number of possible tickets. (At 1 per 20ms this should last 350 years of continuous run time.)
+            The maximum number of possible tickets. (At 1 per 20ms this should last ~5.8 billion years of continuous run time.)
             </summary>
         </member>
         <member name="P:Jcd.Threading.TicketLock.NowServing">

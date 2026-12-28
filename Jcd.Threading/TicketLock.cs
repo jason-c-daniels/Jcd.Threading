@@ -23,7 +23,7 @@ public class TicketLock : IResourceLockProvider<TicketLockResourceLock>
    private long nowServing;
 
    /// <summary>
-   /// The maximum number of possible tickets. (At 1 per 20ms this should last 350 years of continuous run time.)
+   /// The maximum number of possible tickets. (At 1 per 20ms this should last ~5.8 billion years of continuous run time.)
    /// </summary>
    public static long MaxTicketCount => long.MaxValue;
 
